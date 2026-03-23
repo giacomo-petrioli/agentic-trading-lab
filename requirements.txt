@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15.0
+typer>=0.12
+pytest>=8.0

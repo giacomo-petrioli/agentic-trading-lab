@@ -1,0 +1,27 @@
+{
+  "name": "zero_trade",
+  "description": "No signals are generated and the engine must return stable zero-trade outputs.",
+  "dataset_builder": "zero_trade",
+  "dataset": {
+    "symbol": "SYNTH_ZERO_TRADE",
+    "timeframe": "M5"
+  },
+  "strategy": {
+    "kind": "fixed_signal",
+    "signals": {
+      "entry_long": [false, false, false, false],
+      "entry_short": [false, false, false, false],
+      "exit_long": [false, false, false, false],
+      "exit_short": [false, false, false, false],
+      "stop_distance": [1.0, 1.0, 1.0, 1.0],
+      "take_profit_distance": [1.0, 1.0, 1.0, 1.0]
+    }
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "size_fraction": 0.1,
+    "spread": 0.0,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0
+  }
+}

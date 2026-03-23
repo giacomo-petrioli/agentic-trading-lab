@@ -1,0 +1,22 @@
+{
+  "name": "cost_flip",
+  "description": "A nominally profitable long trade becomes a loss once spread is applied.",
+  "dataset_builder": "cost_flip",
+  "dataset": {
+    "symbol": "SYNTH_COST_FLIP",
+    "timeframe": "M5"
+  },
+  "strategy": {
+    "kind": "single_trade",
+    "side": "long",
+    "entry_signal_index": 0,
+    "exit_signal_index": 2
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "size_fraction": 0.1,
+    "spread": 0.4,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "flat_market",
+  "description": "Choppy flat market where a long trade has little edge and exits slightly down.",
+  "dataset_builder": "flat_market",
+  "dataset": {
+    "symbol": "SYNTH_FLAT",
+    "timeframe": "M5"
+  },
+  "strategy": {
+    "kind": "single_trade",
+    "side": "long",
+    "entry_signal_index": 0,
+    "exit_signal_index": 2
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "size_fraction": 0.1,
+    "spread": 0.0,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0
+  }
+}

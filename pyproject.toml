@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-trading-lab"
+version = "0.1.0"
+description = "Agent-native algorithmic trading research framework with MT5 data ingestion, reproducible backtesting, and walk-forward analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Open Source Contributors" }
+]
+keywords = ["algorithmic trading", "backtesting", "research", "walk-forward", "trading strategies", "mt5"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=15.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+mt5 = [
+  "MetaTrader5>=5.0",
+]
+
+[project.scripts]
+atl = "atl.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/giacomo-petrioli/agentic-trading-lab"
+Repository = "https://github.com/giacomo-petrioli/agentic-trading-lab"
+Issues = "https://github.com/giacomo-petrioli/agentic-trading-lab/issues"
+Documentation = "https://github.com/giacomo-petrioli/agentic-trading-lab/tree/main/docs"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

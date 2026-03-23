@@ -1,0 +1,18 @@
+---
+description: Global project rule wrapper for Agentic Trading Lab
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+Use the canonical project instructions in `skills/core/` as the source of truth:
+
+- `skills/core/project-mission.md`
+- `skills/core/workflow.md`
+- `skills/core/coding-standards.md`
+- `skills/core/backtest-protocol.md`
+- `skills/core/evaluation-protocol.md`
+- `skills/core/anti-overfitting-rules.md`
+- `skills/core/output-contracts.md`
+
+Prefer reproducibility, robustness, and simplicity over aggressive optimization.

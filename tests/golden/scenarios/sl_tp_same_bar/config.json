@@ -1,0 +1,27 @@
+{
+  "name": "sl_tp_same_bar",
+  "description": "Both stop and target are touched in the same bar and the conservative stop must win.",
+  "dataset_builder": "sl_tp_same_bar",
+  "dataset": {
+    "symbol": "SYNTH_SLTP_COLLISION",
+    "timeframe": "M5"
+  },
+  "strategy": {
+    "kind": "fixed_signal",
+    "signals": {
+      "entry_long": [true, false, false],
+      "entry_short": [false, false, false],
+      "exit_long": [false, false, false],
+      "exit_short": [false, false, false],
+      "stop_distance": [1.0, 1.0, 1.0],
+      "take_profit_distance": [1.0, 1.0, 1.0]
+    }
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "size_fraction": 0.1,
+    "spread": 0.0,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0
+  }
+}

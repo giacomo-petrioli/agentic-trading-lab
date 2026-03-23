@@ -1,0 +1,218 @@
+{
+  "schema_version": "0.2.0",
+  "run_id": "golden_sl_tp_same_bar",
+  "strategy_name": "fixed_signal",
+  "dataset": {
+    "symbol": "SYNTH_SLTP_COLLISION",
+    "timeframe": "M5",
+    "start": "2024-01-01T00:00:00+00:00",
+    "end": "2024-01-01T00:10:00+00:00",
+    "source": "golden_synthetic",
+    "data_kind": "ohlcv",
+    "rows": 3,
+    "cache_parquet_path": "synthetic://sl_tp_same_bar/data.parquet",
+    "cache_metadata_path": "synthetic://sl_tp_same_bar/data.metadata.json",
+    "quality": {
+      "bar_count": 3,
+      "expected_bar_seconds": 300,
+      "gap_count": 0,
+      "missing_bar_estimate": 0,
+      "largest_gap_bars": 1.0,
+      "coverage_start": "2024-01-01T00:00:00+00:00",
+      "coverage_end": "2024-01-01T00:10:00+00:00"
+    }
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "sizing_mode": "equity_fraction",
+    "size_fraction": 0.1,
+    "spread": 0.0,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0,
+    "allow_long": true,
+    "allow_short": true,
+    "signal_generation": "bar_close",
+    "signal_fill": "next_bar_open",
+    "signal_exit_fill": "next_bar_open",
+    "protective_orders_active_from": "entry_bar_after_open_fill",
+    "protective_order_trigger_basis": "bar_ohlc_mid_prices",
+    "same_bar_sl_tp_collision": "adverse_first",
+    "stop_gap_fill": "adverse_open",
+    "take_profit_gap_fill": "target_price",
+    "end_of_data_exit": "final_bar_close",
+    "missing_bar_policy": "allowed_but_reported",
+    "malformed_data_policy": "raise",
+    "single_position_only": true,
+    "partial_fills_supported": false,
+    "engine_stats": {
+      "bar_count": 3,
+      "entry_signal_conflict_count": 0,
+      "suppressed_entry_signal_count": 0,
+      "scheduled_signal_exit_count": 0,
+      "protective_exit_count": 1,
+      "long_entry_count": 1,
+      "short_entry_count": 0,
+      "ignored_final_bar_entry_signals": 0,
+      "data_quality": {
+        "bar_count": 3,
+        "expected_bar_seconds": 300,
+        "gap_count": 0,
+        "missing_bar_estimate": 0,
+        "largest_gap_bars": 1.0,
+        "coverage_start": "2024-01-01T00:00:00+00:00",
+        "coverage_end": "2024-01-01T00:10:00+00:00"
+      },
+      "trade_count": 1
+    }
+  },
+  "parameters": {
+    "kind": "fixed_signal",
+    "signals": {
+      "entry_long": [
+        true,
+        false,
+        false
+      ],
+      "entry_short": [
+        false,
+        false,
+        false
+      ],
+      "exit_long": [
+        false,
+        false,
+        false
+      ],
+      "exit_short": [
+        false,
+        false,
+        false
+      ],
+      "stop_distance": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "take_profit_distance": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "metrics": {
+    "net_return": -0.001,
+    "net_profit": -10.0,
+    "profit_factor": 0.0,
+    "win_rate": 0.0,
+    "max_drawdown": -0.0010000000000000009,
+    "return_to_drawdown": -0.9999999999999991,
+    "sharpe": -324.2221460665511,
+    "sortino": 0.0,
+    "trade_count": 1,
+    "long_trade_count": 1,
+    "short_trade_count": 0,
+    "avg_trade": -10.0,
+    "expectancy": -10.0,
+    "expectancy_pct": -0.001,
+    "avg_win": 0.0,
+    "avg_loss": -10.0,
+    "payoff_ratio": 0.0,
+    "best_trade": -10.0,
+    "worst_trade": -10.0,
+    "median_trade": -10.0,
+    "trade_pnl_std": 0.0,
+    "avg_bars_held": 0.0,
+    "exposure": 0.0,
+    "gross_profit": 0.0,
+    "gross_loss": -10.0,
+    "long_net_profit": -10.0,
+    "short_net_profit": 0.0,
+    "trade_concentration_top_1_share": null,
+    "trade_concentration_top_3_share": null
+  },
+  "complexity": {
+    "structural_complexity": 16.0,
+    "judgment": "low",
+    "components": {
+      "indicator_count": 1,
+      "entry_condition_count": 1,
+      "exit_condition_count": 1,
+      "condition_count": 2,
+      "tunable_parameter_count": 0,
+      "filter_count": 0,
+      "gate_depth": 1,
+      "special_case_count": 0
+    }
+  },
+  "robustness": {
+    "fragility_score": 0.0,
+    "baseline_quality": 0.0,
+    "summary_judgment": "not_assessed",
+    "assessment_confidence": "low",
+    "variants_tested": 0,
+    "parameter_sensitivity": [],
+    "tested_offsets": [],
+    "baseline_metrics": {},
+    "stable_parameter_count": 0,
+    "mixed_parameter_count": 0,
+    "fragile_parameter_count": 0
+  },
+  "diagnosis": [
+    "Trade count is low; the observed edge may not be statistically persuasive yet.",
+    "Return is low relative to drawdown.",
+    "Performance is concentrated on one side only; verify regime dependence before trusting the edge.",
+    "The strategy is losing after costs; review signal quality before adding more filters."
+  ],
+  "diagnosis_details": {
+    "messages": [
+      "Trade count is low; the observed edge may not be statistically persuasive yet.",
+      "Return is low relative to drawdown.",
+      "Performance is concentrated on one side only; verify regime dependence before trusting the edge.",
+      "The strategy is losing after costs; review signal quality before adding more filters."
+    ],
+    "findings": [
+      {
+        "code": "low_trade_count",
+        "severity": "warning",
+        "message": "Trade count is low; the observed edge may not be statistically persuasive yet.",
+        "evidence": {
+          "trade_count": 1,
+          "threshold": 30
+        }
+      },
+      {
+        "code": "weak_return_to_drawdown",
+        "severity": "warning",
+        "message": "Return is low relative to drawdown.",
+        "evidence": {
+          "return_to_drawdown": -0.9999999999999991
+        }
+      },
+      {
+        "code": "side_concentration",
+        "severity": "warning",
+        "message": "Performance is concentrated on one side only; verify regime dependence before trusting the edge.",
+        "evidence": {
+          "long_trade_count": 1,
+          "short_trade_count": 0
+        }
+      },
+      {
+        "code": "negative_after_costs",
+        "severity": "critical",
+        "message": "The strategy is losing after costs; review signal quality before adding more filters.",
+        "evidence": {
+          "net_profit": -10.0,
+          "profit_factor": 0.0
+        }
+      }
+    ]
+  },
+  "artifacts": {
+    "summary_json": "summary.json",
+    "trades_csv": "trades.csv",
+    "equity_csv": "equity.csv",
+    "robustness_json": null
+  }
+}

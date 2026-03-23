@@ -1,0 +1,2 @@
+side,entry_index,exit_index,entry_time,exit_time,entry_price,exit_price,quantity,gross_pnl,net_pnl,return_pct,bars_held,exit_reason,entry_commission,exit_commission
+long,1,1,2024-01-01T00:05:00+00:00,2024-01-01T00:05:00+00:00,100.0,99.0,10.0,-10.0,-10.0,-0.001,0,stop_loss,0.0,0.0

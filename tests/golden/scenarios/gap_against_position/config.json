@@ -1,0 +1,27 @@
+{
+  "name": "gap_against_position",
+  "description": "Long position stopped out by an adverse overnight-style gap through the stop.",
+  "dataset_builder": "gap_against_position",
+  "dataset": {
+    "symbol": "SYNTH_GAP_STOP",
+    "timeframe": "M5"
+  },
+  "strategy": {
+    "kind": "fixed_signal",
+    "signals": {
+      "entry_long": [true, false, false, false],
+      "entry_short": [false, false, false, false],
+      "exit_long": [false, false, false, false],
+      "exit_short": [false, false, false, false],
+      "stop_distance": [1.0, 1.0, 1.0, 1.0],
+      "take_profit_distance": [5.0, 5.0, 5.0, 5.0]
+    }
+  },
+  "execution": {
+    "initial_capital": 10000.0,
+    "size_fraction": 0.1,
+    "spread": 0.0,
+    "commission_per_unit": 0.0,
+    "slippage": 0.0
+  }
+}
